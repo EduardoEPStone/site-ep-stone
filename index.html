@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP Stone · Excelência em pedras</title>
+<meta name="claude:search" content="Site institucional da EP Stone, de Cachoeiro de Itapemirim, distribuidora de chapas de granito, quartzito, quartzo e lâminas ultracompactas. Tem catálogo de pedras por linha, simulador 3D que aplica a pedra escolhida em bancada, ilha ou painel de cozinha, banheiro e sala, e contato direto por WhatsApp. Visual sóbrio em areia, preto e ouro, com serifa elegante.">
+<meta name="description" content="Chapas de granito, quartzito, quartzo e lâminas ultracompactas. Veja cada pedra aplicada em 3D na sua bancada ou painel e peça seu orçamento pelo WhatsApp.">
+<meta property="og:title" content="EP Stone · Excelência em pedras">
+<meta property="og:description" content="Escolha a pedra e veja aplicada em bancada, ilha ou painel no simulador 3D.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/amb/hero-cozinha.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="img/logo-positivo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<!-- Monitoramento: no site publicado, cole aqui o Google Tag Manager (GA4 + Microsoft Clarity + Meta Pixel).
+     Os eventos do site já são enviados para window.dataLayer (veja track() em js/app.js). -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"EP Stone","slogan":"Excelência em pedras","description":"Distribuidora de chapas de granito, quartzito, quartzo e lâminas ultracompactas.","telephone":"+55-28-99975-1330","url":"https://epstones.com/","taxID":"55.858.052/0001-95","address":{"@type":"PostalAddress","streetAddress":"Rua Andrelina Pereira Negrelli, 73","addressLocality":"Cachoeiro de Itapemirim","addressRegion":"ES","addressCountry":"BR"},"sameAs":["https://www.instagram.com/epstoneoficial/"]}
+</script>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <div class="topo-in">
+    <a href="#inicio" class="marca" aria-label="EP Stone, início"><img src="img/logo-positivo.png" alt="EP Stone, Excelência em pedras" width="168" height="53"></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#materiais">Materiais</a>
+      <a href="#simulador">Simulador 3D</a>
+      <a href="#profissionais">Para profissionais</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="cta cta-sm" href="#contato" data-ev="cta_topo">Peça seu orçamento</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <img class="hero-img" src="img/amb/hero-cozinha.jpg" alt="Ilha de cozinha com chapa Calacatta Statuario polida e frontão no mesmo material">
+  <div class="veu"></div>
+  <div class="hero-txt">
+    <div class="etiqueta">Chapas selecionadas</div>
+    <h1 class="titulo"><span>Excelência</span><span class="destaque">em pedras</span></h1>
+    <p>Granitos, quartzitos, quartzo e lâminas ultracompactas para cozinhas, banheiros e painéis. Escolha a pedra e veja como ela fica no ambiente antes de decidir.</p>
+    <div class="acoes">
+      <a class="cta" href="#simulador" data-ev="hero_simulador">Experimente no simulador 3D</a>
+      <a class="link-claro" href="#materiais">Ver todos os materiais</a>
+    </div>
+  </div>
+</section>
+
+<section class="linhas" aria-label="Linhas de produto">
+  <div class="wrap linhas-grid" id="linhas"></div>
+</section>
+
+<section class="sim" id="simulador" data-theme-band="escuro">
+  <div class="wrap sim-head">
+    <div>
+      <div class="etiqueta">Simulador 3D</div>
+      <h2 class="titulo titulo-md"><span>Veja a pedra</span><span class="destaque">no seu ambiente</span></h2>
+    </div>
+    <p>Escolha o ambiente, a superfície e a pedra. Gire, aproxime e compare acabamentos em tempo real, direto no navegador.</p>
+  </div>
+  <div class="sim-app wrap">
+    <div class="palco" id="palco">
+      <canvas id="cena" aria-label="Ambiente 3D com a pedra aplicada"></canvas>
+      <div class="carregando" id="carregando"><div class="barra"><i id="barra"></i></div><span id="carregando-txt">Preparando o ambiente 3D</span></div>
+      <div class="palco-tools">
+        <button class="ico" id="btn-reset" title="Voltar à vista inicial" aria-label="Voltar à vista inicial"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+        <button class="ico" id="btn-tela" title="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+      <div class="palco-dica">Arraste para girar · role ou pince para aproximar</div>
+      <div class="palco-nome" id="palco-nome"></div>
+    </div>
+    <aside class="painel" aria-label="Opções do simulador">
+      <fieldset>
+        <legend>Ambiente</legend>
+        <div class="seg" id="amb"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Aplicar em</legend>
+        <div class="seg" id="sup"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Pedra</legend>
+        <div class="chips" id="sim-linhas"></div>
+        <div class="amostras" id="amostras"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Acabamento</legend>
+        <div class="seg" id="acab"></div>
+      </fieldset>
+      <div class="sel" id="sel"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="materiais" id="materiais">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="etiqueta">Materiais</div>
+        <h2 class="titulo titulo-md"><span>Nossas chapas</span><span class="destaque">por linha</span></h2>
+      </div>
+      <div class="filtros">
+        <div class="chips" id="filtro-linha"></div>
+        <label class="busca"><span class="sr">Buscar pedra</span><input id="busca" type="search" placeholder="Buscar pela pedra ou cor" autocomplete="off"></label>
+      </div>
+    </div>
+    <div class="grade" id="grade"></div>
+    <p class="nota">Imagens marcadas como ilustrativas são referências provisórias. Cada chapa natural é única: venha ver a sua pessoalmente ou peça fotos da chapa disponível.</p>
+  </div>
+</section>
+
+<section class="pro" id="profissionais">
+  <div class="wrap pro-grid">
+    <div>
+      <div class="etiqueta">Para profissionais</div>
+      <h2 class="titulo titulo-md"><span>Arquitetos, marmorarias</span><span class="destaque">e construtoras</span></h2>
+      <p>Atendimento técnico na escolha da chapa, reserva de lote para a obra e fotos reais da chapa disponível antes do corte.</p>
+      <a class="cta" href="#contato" data-ev="pro_cta">Falar com um consultor</a>
+    </div>
+    <ol class="passos">
+      <li><b>Escolha</b><span>Navegue pelo catálogo ou use o simulador para testar com o cliente.</span></li>
+      <li><b>Veja a chapa</b><span>Enviamos fotos e vídeo da chapa real, ou receba você no pátio.</span></li>
+      <li><b>Orçamento</b><span>Retorno rápido pelo WhatsApp, com medidas, espessura e acabamento.</span></li>
+      <li><b>Entrega</b><span>Chapa separada e identificada, pronta para a marmoraria.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="insta">
+  <div class="wrap insta-in">
+    <div>
+      <div class="etiqueta">Instagram</div>
+      <h2 class="titulo titulo-md"><span>Chapas novas</span><span class="destaque">toda semana</span></h2>
+      <p>Chapa inteira, textura de perto e a pedra aplicada. Siga e acompanhe as novidades do pátio.</p>
+      <a class="cta cta-claro" href="https://www.instagram.com/epstoneoficial/" target="_blank" rel="noopener" data-ev="instagram_click">Seguir @epstoneoficial</a>
+    </div>
+    <div class="insta-fotos">
+      <img src="img/pedras/calacatta-statuario.jpg" alt="Chapa Calacatta Statuario" loading="lazy">
+      <img src="img/amb/banheiro.jpg" alt="Banheiro com bancada branca" loading="lazy">
+      <img src="img/pedras/mont-blanc.jpg" alt="Chapa Mont Blanc" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="duvidas" id="duvidas">
+  <div class="wrap duvidas-grid">
+    <div>
+      <div class="etiqueta">Dúvidas</div>
+      <h2 class="titulo titulo-md"><span>Qual pedra</span><span class="destaque">escolher?</span></h2>
+      <p>As perguntas que mais ouvimos de quem está montando a cozinha ou o banheiro.</p>
+    </div>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="wrap contato-grid">
+    <div>
+      <div class="etiqueta">Contato</div>
+      <h2 class="titulo titulo-md"><span>Peça seu</span><span class="destaque">orçamento</span></h2>
+      <p>Conte o que você precisa e falamos pelo WhatsApp. Se preferir, chame direto um dos nossos consultores.</p>
+      <ul class="fones" id="fones"></ul>
+      <p class="endereco" id="endereco"></p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label>Nome<input id="f-nome" name="nome" autocomplete="name" required></label>
+      <label>Você é
+        <select id="f-perfil" name="perfil">
+          <option>Cliente final</option><option>Arquiteto(a) ou designer</option><option>Marmoraria</option><option>Construtora</option>
+        </select>
+      </label>
+      <label>Pedra de interesse<select id="f-pedra" name="pedra"></select></label>
+      <label>Onde vai usar<input id="f-uso" name="uso" placeholder="Ex.: bancada de cozinha 3,2 m e ilha"></label>
+      <label class="col2">Mensagem<textarea id="f-msg" name="msg" rows="3" placeholder="Medidas, cidade da obra, prazo"></textarea></label>
+      <button class="cta col2" type="submit">Enviar pelo WhatsApp</button>
+      <p class="form-ok col2" id="form-ok" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-in">
+    <img src="img/logo-negativo.png" alt="EP Stone" width="168" height="53">
+    <nav aria-label="Rodapé"><a href="#materiais">Materiais</a><a href="#simulador">Simulador 3D</a><a href="#profissionais">Para profissionais</a><a href="#contato">Contato</a><a href="https://www.instagram.com/epstoneoficial/" target="_blank" rel="noopener">Instagram</a></nav>
+    <small>© 2026 EP Stone · Excelência em pedras · Rua Andrelina Pereira Negrelli, 73 · IBC · Cachoeiro de Itapemirim/ES · CNPJ 55.858.052/0001-95</small>
+  </div>
+</footer>
+
+<a class="zap" id="zap" href="#contato" aria-label="Falar no WhatsApp" data-ev="whatsapp_flutuante">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg>
+</a>
+
+<dialog class="modal" id="modal" aria-labelledby="m-titulo">
+  <button class="ico fechar" id="m-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="modal-in" id="modal-in"></div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script type="importmap">
+{"imports":{"three":"./vendor/three/three.module.min.js"}}
+</script>
+<script type="module" src="js/sim3d.js"></script>
+</body>
+</html>
