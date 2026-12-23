@@ -20,3 +20,5 @@ Site estático (HTML, CSS e JavaScript puro). Não precisa de servidor nem de bu
 
 ## Formulário de orçamento
 Ao enviar, abre o WhatsApp do Comercial 2 e manda os dados por e-mail pelo Google Apps Script. Código e passo a passo em `integracoes/formulario-email.gs`; a URL do script fica em `js/data.js` (`formulario`). Se ela estiver vazia, só o WhatsApp abre.
+
+Ao mudar `site.css`, `data.js` ou `app.js`, troque o `?v=` deles no `index.html`: o navegador guarda esses arquivos por 4 horas.
