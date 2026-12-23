@@ -17,3 +17,6 @@ Site estático (HTML, CSS e JavaScript puro). Não precisa de servidor nem de bu
 
 ## Testar no computador
 `python3 -m http.server` dentro desta pasta e abra http://localhost:8000 (o 3D não abre direto pelo arquivo).
+
+## Formulário de orçamento
+Ao enviar, abre o WhatsApp do Comercial 2 e manda os dados por e-mail pelo Google Apps Script. Código e passo a passo em `integracoes/formulario-email.gs`; a URL do script fica em `js/data.js` (`formulario`). Se ela estiver vazia, só o WhatsApp abre.
