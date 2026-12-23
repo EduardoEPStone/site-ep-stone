@@ -158,12 +158,34 @@
   $('#f-pedra').innerHTML = '<option>Ainda não sei</option>' + linhas.map(l => `<optgroup label="${esc(l.nome)}">${pedras.filter(p => p.linha === l.id).map(p => `<option>${esc(p.nome)}</option>`).join('')}</optgroup>`).join('');
   $('#form').addEventListener('submit', e => {
     e.preventDefault();
-    const v = id => $('#' + id).value.trim();
-    if (!v('f-nome')) { $('#form-ok').textContent = 'Informe seu nome para continuarmos.'; $('#f-nome').focus(); return; }
+    const ok = $('#form-ok'), v = id => $('#' + id).value.trim();
+    if (!v('f-nome')) { ok.textContent = 'Informe seu nome para continuarmos.'; $('#f-nome').focus(); return; }
+    if (v('f-fone').replace(/\D/g, '').length < 10) { ok.textContent = 'Informe seu WhatsApp com DDD para podermos responder.'; $('#f-fone').focus(); return; }
     const txt = `Olá, EP Stone! Sou ${v('f-nome')} (${v('f-perfil')}).\nPedra de interesse: ${v('f-pedra')}.` + (v('f-uso') ? `\nUso: ${v('f-uso')}.` : '') + (v('f-msg') ? `\n${v('f-msg')}` : '');
-    const link = waLink(txt);
+    const link = waLink(txt, window.EP.formularioWhats);
+    const abrir = `<a href="${link}" target="_blank" rel="noopener">Toque aqui para abrir o WhatsApp</a>`;
     track('lead_formulario', { perfil: v('f-perfil'), pedra: v('f-pedra') });
-    $('#form-ok').innerHTML = `Mensagem pronta. <a href="${link}" target="_blank" rel="noopener">Toque aqui para abrir o WhatsApp</a> e enviar.`;
+
+    // O e-mail sai antes de abrir o WhatsApp; keepalive mantém o envio se o cliente sair da página.
+    // Corpo em texto simples: o Apps Script não responde à verificação CORS (OPTIONS) que o JSON exigiria.
+    const url = window.EP.formulario;
+    const envio = url && fetch(url, {
+      method: 'POST', keepalive: true,
+      body: JSON.stringify({ nome: v('f-nome'), telefone: v('f-fone'), perfil: v('f-perfil'), pedra: v('f-pedra'), uso: v('f-uso'), msg: v('f-msg'), site: v('f-site') })
+    }).then(r => r.json()).then(r => { if (!r.ok) throw new Error(r.erro); });
+
+    const aba = window.open(link, '_blank');
+    if (aba) aba.opener = null;
+    const botao = e.target.querySelector('[type=submit]');
+    if (!envio) { ok.innerHTML = `Mensagem pronta. ${abrir} e enviar.`; return; }
+    botao.disabled = true;
+    ok.textContent = 'Enviando seu pedido…';
+    envio.then(() => {
+      ok.innerHTML = `Pedido recebido. Para agilizar, envie também a mensagem: ${abrir}.`;
+    }, () => {
+      track('lead_email_falhou');
+      ok.innerHTML = `Seu pedido ainda não chegou até nós. ${abrir} e envie a mensagem.`;
+    }).finally(() => { botao.disabled = false; });
   });
 
   // Entrada suave das seções

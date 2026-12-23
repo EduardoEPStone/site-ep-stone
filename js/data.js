@@ -5,6 +5,10 @@ window.EP = {
     { label: 'Comercial 1', fone: '(28) 99975-1330', wa: '5528999751330' },
     { label: 'Comercial 2', fone: '(28) 99273-6064', wa: '5528992736064' }
   ],
+  // Formulário de orçamento: índice do WhatsApp que abre (1 = Comercial 2) e
+  // URL do script que manda o pedido por e-mail (integracoes/formulario-email.gs).
+  formularioWhats: 1,
+  formulario: 'https://script.google.com/macros/s/AKfycbwgrnUOYQP8IsQoxtbKWtoq3fvH-bt0wDbmHmdzxlZilDI5LvdKxjNb8_775-crK2dozQ/exec',
   instagram: 'epstoneoficial',
   endereco: 'Rua Andrelina Pereira Negrelli, 73 · IBC · Cachoeiro de Itapemirim/ES',
   cnpj: '55.858.052/0001-95',

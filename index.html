@@ -167,21 +167,23 @@
     <div>
       <div class="etiqueta">Contato</div>
       <h2 class="titulo titulo-md"><span>Peça seu</span><span class="destaque">orçamento</span></h2>
-      <p>Conte o que você precisa e falamos pelo WhatsApp. Se preferir, chame direto um dos nossos consultores.</p>
+      <p>Conte o que você precisa. Ao enviar, abrimos o WhatsApp com a mensagem pronta. Se preferir, chame direto um dos nossos consultores.</p>
       <ul class="fones" id="fones"></ul>
       <p class="endereco" id="endereco"></p>
     </div>
     <form class="form" id="form" novalidate>
-      <label>Nome<input id="f-nome" name="nome" autocomplete="name" required></label>
+      <label>Nome<input id="f-nome" name="nome" autocomplete="name" maxlength="120" required></label>
+      <label>WhatsApp com DDD<input id="f-fone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="30" placeholder="(28) 99999-9999" required></label>
       <label>Você é
         <select id="f-perfil" name="perfil">
           <option>Cliente final</option><option>Arquiteto(a) ou designer</option><option>Marmoraria</option><option>Construtora</option>
         </select>
       </label>
       <label>Pedra de interesse<select id="f-pedra" name="pedra"></select></label>
-      <label>Onde vai usar<input id="f-uso" name="uso" placeholder="Ex.: bancada de cozinha 3,2 m e ilha"></label>
-      <label class="col2">Mensagem<textarea id="f-msg" name="msg" rows="3" placeholder="Medidas, cidade da obra, prazo"></textarea></label>
-      <button class="cta col2" type="submit">Enviar pelo WhatsApp</button>
+      <label class="col2">Onde vai usar<input id="f-uso" name="uso" maxlength="300" placeholder="Ex.: bancada de cozinha 3,2 m e ilha"></label>
+      <label class="col2">Mensagem<textarea id="f-msg" name="msg" rows="3" maxlength="3000" placeholder="Medidas, cidade da obra, prazo"></textarea></label>
+      <div class="form-site" aria-hidden="true"><label>Não preencha<input id="f-site" name="site" tabindex="-1" autocomplete="off"></label></div>
+      <button class="cta col2" type="submit">Enviar pedido</button>
       <p class="form-ok col2" id="form-ok" role="status"></p>
     </form>
   </div>
