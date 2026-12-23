@@ -3,8 +3,7 @@
 window.EP = {
   whatsapp: [
     { label: 'Comercial 1', fone: '(28) 99975-1330', wa: '5528999751330' },
-    { label: 'Comercial 2', fone: '(28) 99273-6064', wa: '5528992736064' },
-    { label: 'Comercial 3', fone: '(28) 99911-4388', wa: '5528999114388' }
+    { label: 'Comercial 2', fone: '(28) 99273-6064', wa: '5528992736064' }
   ],
   instagram: 'epstoneoficial',
   endereco: 'Rua Andrelina Pereira Negrelli, 73 · IBC · Cachoeiro de Itapemirim/ES',
