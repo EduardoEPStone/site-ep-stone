@@ -13,7 +13,7 @@ window.EP = {
   endereco: 'Rua Andrelina Pereira Negrelli, 73 · IBC · Cachoeiro de Itapemirim/ES',
   cnpj: '55.858.052/0001-95',
   linhas: [
-    { id: 'basica', nome: 'Básicos', sub: 'Granitos de linha', texto: 'Granitos nacionais de alta resistência e ótimo custo para cozinhas, lavanderias e áreas externas.' },
+    { id: 'basica', nome: 'Básicos', sub: 'Granitos e mármore de linha', texto: 'Granitos nacionais de alta resistência e ótimo custo para cozinhas, lavanderias e áreas externas, além do mármore Bege Bahia.' },
     { id: 'laminas', nome: 'Lâminas', sub: 'Ultracompactas', texto: 'Superfícies de grande formato, finas e leves, com baixíssima absorção. Ideais para painéis e revestimentos.' },
     { id: 'quartzo', nome: 'Quartzo', sub: 'Superfícies de quartzo', texto: 'Cor uniforme, não poroso e fácil de limpar. Constância de tonalidade de chapa para chapa.' },
     { id: 'exoticos', nome: 'Exóticos', sub: 'Quartzitos e mármores', texto: 'Pedras raras de desenho marcante, para ilhas, painéis e peças que viram assunto.' }
@@ -24,7 +24,7 @@ window.EP = {
     { id: 'pure-white', nome: 'PURE White', destaque: 'Polido / Acetinado', linha: 'laminas', tipo: 'Lâmina ultracompacta', foto: true, acab: ['Polido', 'Acetinado'], esp: '6 mm · 12 mm', medida: '3,20 × 1,60 m', tons: ['branco'], desc: 'Branco puro e uniforme, sem desenho. Para projetos minimalistas e ambientes que pedem luz.' },
     { id: 'pure-gray', nome: 'PURE Gray', destaque: 'Texturizado', linha: 'laminas', tipo: 'Lâmina ultracompacta', foto: true, acab: ['Texturizado'], esp: '6 mm · 12 mm', medida: '3,20 × 1,60 m', tons: ['cinza'], desc: 'Cinza médio de cor sólida e toque texturizado, com visual contemporâneo de concreto.' },
     { id: 'mont-blanc', nome: 'Mont Blanc', destaque: 'Texturizado', linha: 'laminas', tipo: 'Lâmina ultracompacta', foto: true, acab: ['Texturizado'], esp: '6 mm · 12 mm', medida: '3,20 × 1,60 m', tons: ['cinza', 'branco'], desc: 'Fundo gelo com veios lineares em cinza, inspirado no quartzito. Elegante em painéis de grande formato.' },
-    // Básicos (granitos)
+    // Básicos (granitos e o mármore Bege Bahia)
     { id: 'branco-dallas', nome: 'Branco Dallas', destaque: 'Polido', linha: 'basica', tipo: 'Granito', foto: false, acab: ['Polido', 'Flameado'], esp: '2 cm · 3 cm', medida: '3,00 × 1,90 m', tons: ['branco', 'preto'], desc: 'Fundo branco com cristais pretos bem definidos. Contraste forte e grande resistência.' },
     { id: 'branco-siena', nome: 'Branco Siena', destaque: 'Polido', linha: 'basica', tipo: 'Granito', foto: false, acab: ['Polido', 'Levigado'], esp: '2 cm · 3 cm', medida: '3,00 × 1,90 m', tons: ['branco'], desc: 'Fundo claro e uniforme com grão fino. Valoriza bancadas, ilhas e cozinhas iluminadas.' },
     { id: 'branco-itaunas', nome: 'Branco Itaúnas', destaque: 'Polido', linha: 'basica', tipo: 'Granito', foto: false, acab: ['Polido', 'Levigado'], esp: '2 cm · 3 cm', medida: '3,00 × 1,90 m', tons: ['branco', 'bege'], desc: 'Branco com pontos bege e cinza suaves, um dos granitos claros mais versáteis do Espírito Santo.' },
@@ -36,7 +36,7 @@ window.EP = {
     { id: 'preto-via-lactea', nome: 'Preto Via Láctea', destaque: 'Polido', linha: 'basica', tipo: 'Granito', foto: false, acab: ['Polido', 'Escovado'], esp: '2 cm · 3 cm', medida: '3,00 × 1,90 m', tons: ['preto', 'branco'], desc: 'Fundo preto com manchas e veios brancos que lembram uma galáxia. Impacto em ilhas e lavabos.' },
     { id: 'verde-perola', nome: 'Verde Pérola', destaque: 'Polido', linha: 'basica', tipo: 'Granito', foto: false, acab: ['Polido', 'Levigado'], esp: '2 cm · 3 cm', medida: '3,00 × 1,90 m', tons: ['verde'], desc: 'Verde acinzentado com cristais de brilho perolado. Elegante e muito resistente.' },
     { id: 'verde-ubatuba', nome: 'Verde Labrador / Ubatuba', destaque: 'Polido', linha: 'basica', tipo: 'Granito', foto: false, acab: ['Polido'], esp: '2 cm · 3 cm', medida: '3,00 × 1,90 m', tons: ['verde', 'preto'], desc: 'Verde escuro quase preto, com cristais esverdeados. Clássico resistente para cozinhas.' },
-    { id: 'bege-bahia', nome: 'Bege Bahia', destaque: 'Polido', linha: 'basica', tipo: 'Granito', foto: false, acab: ['Polido', 'Levigado'], esp: '2 cm · 3 cm', medida: '3,00 × 1,90 m', tons: ['bege'], desc: 'Bege claro e uniforme, de visual suave. Combina com marcenaria em madeira e ambientes neutros.' },
+    { id: 'bege-bahia', nome: 'Bege Bahia', destaque: 'Polido', linha: 'basica', tipo: 'Mármore', foto: false, acab: ['Polido', 'Levigado'], esp: '2 cm · 3 cm', medida: '3,00 × 1,90 m', tons: ['bege'], desc: 'Bege claro e uniforme, de visual suave. Combina com marcenaria em madeira e ambientes neutros.' },
     // Quartzo
     { id: 'quartzo-branco-zeus', nome: 'Branco Zeus', destaque: 'Quartzo', linha: 'quartzo', tipo: 'Quartzo', foto: false, acab: ['Polido'], esp: '2 cm', medida: '3,05 × 1,45 m', tons: ['branco'], desc: 'Branco absoluto, sem desenho. Para cozinhas minimalistas e bancadas que pedem luz.' },
     { id: 'quartzo-branco-stellar', nome: 'Branco Estelar', destaque: 'Quartzo', linha: 'quartzo', tipo: 'Quartzo', foto: false, acab: ['Polido'], esp: '2 cm', medida: '3,05 × 1,45 m', tons: ['branco'], desc: 'Branco com microbrilhos. Não poroso e de cor constante, perfeito para cozinhas modernas.' },
