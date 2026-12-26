@@ -9,7 +9,7 @@ window.EP = {
   // URL do script que manda o pedido por e-mail (integracoes/formulario-email.gs).
   formularioWhats: 1,
   formulario: 'https://script.google.com/macros/s/AKfycbwgrnUOYQP8IsQoxtbKWtoq3fvH-bt0wDbmHmdzxlZilDI5LvdKxjNb8_775-crK2dozQ/exec',
-  instagram: 'epstoneoficial',
+  instagram: 'epstone.oficial',
   endereco: 'Rua Andrelina Pereira Negrelli, 73 · IBC · Cachoeiro de Itapemirim/ES',
   cnpj: '55.858.052/0001-95',
   linhas: [
